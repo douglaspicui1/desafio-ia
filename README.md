@@ -1,4 +1,4 @@
-# README Técnico: Monitoramento Inteligente e Softsensors
+# Monitoramento Inteligente e Softsensors
 
 Prova de conceito para o Desafio de IA Industrial: um pipeline de extração de atributos vibro-acústicos para classificação de falhas em motores de indução (Módulo 1) e um softsensor de temperatura (Módulo 2).
 
@@ -22,12 +22,12 @@ Prova de conceito para o Desafio de IA Industrial: um pipeline de extração de 
 - **Feature engineering clássica vs. Deep Learning end-to-end:** redes aplicadas diretamente sobre espectrogramas se justificam com grande volume de dados e padrões não lineares difíceis de expressar manualmente. Com poucos dados e necessidade de interpretabilidade, como neste projeto, features supervisionadas continuam vantajosas: mais baratas de rodar, mais fáceis de auditar.
 - **Edge deploy (bônus):** Random Forest e SVM com poucas features têm footprint de memória e latência de inferência baixos, compatíveis com controladores industriais. O principal custo de borda não é o modelo, e sim manter a extração de features (FFT) rodando em tempo real com hardware limitado.
 
-## 4. Bônus: Softsensors em Ambiente Industrial
+## 4. Softsensors em Ambiente Industrial
 
 - **Quando substituir um sensor físico:** faz sentido em pontos de difícil acesso, alta vibração/temperatura, ou onde a calibração periódica do sensor físico é cara — desde que exista uma variável correlacionada e barata de medir (aqui, vibração e acústica) que sirva de proxy.
 - **Monitoramento de drift e gatilhos de retreinamento:** em produção, acompanhar (a) a distribuição das features de entrada frente à distribuição vista em treino (ex.: distância estatística tipo PSI ou KS-test) e (b) o erro residual do softsensor quando uma leitura real do sensor físico estiver disponível para comparação pontual. Um retreinamento seria disparado quando esse desvio ultrapassar um limiar definido, ou em intervalo fixo de manutenção preventiva.
 
-## 5. Bônus: Metaheurísticas e Otimização Avançada
+## 5. Metaheurísticas e Otimização Avançada
 
 - **Onde se sobressaem:** problemas com múltiplos objetivos conflitantes e superfícies de busca não convexas, por exemplo, otimizar simultaneamente custo e tempo de parada no planejamento de manutenção de uma frota de motores, ou ajustar setpoints operacionais multiobjetivo (eficiência energética vs. desgaste mecânico). PSO e Algoritmos Genéticos lidam bem com esse tipo de espaço.
 - **Quando são *overkill*:** para a sintonia de hiperparâmetros de um único modelo supervisionado, como a Random Forest usada no Módulo 2, Bayesian Optimization (Optuna) ou mesmo Randomized/Grid Search (usado aqui) convergem mais rápido e com menos avaliações, porque o espaço de busca é bem menor e mais estruturado do que um problema multiobjetivo real.
